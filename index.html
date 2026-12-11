@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Abhinav S.R. — B.E. Computer Science and Engineering (AI & ML) student, learning AI, machine learning and software development.">
+<title>Abhinav S.R. | AI & ML Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07111f;--panel:#0c1b2e;--panel2:#10243b;--line:rgba(148,190,225,.16);--text:#eaf3ff;--muted:#9bb0c7;--cyan:#55d6ff;--blue:#658cff;--violet:#a78bfa;--green:#61e6b2;--radius:22px;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 8%,rgba(48,125,210,.19),transparent 35%),radial-gradient(ellipse at 90% 28%,rgba(130,88,220,.14),transparent 32%),linear-gradient(180deg,#07111f,#081525 60%,#07111f)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 42px));margin:auto}
+.nav{position:fixed;inset:0 0 auto;z-index:20;background:rgba(7,17,31,.76);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:500 14px "DM Mono",monospace;letter-spacing:.08em;color:var(--cyan)}.brand span{color:var(--muted)}
+.navlinks{display:flex;align-items:center;gap:24px}.navlinks a{font-size:13px;color:var(--muted);transition:.2s}.navlinks a:hover,.navlinks a.active{color:var(--cyan)}
+.nav-actions{display:flex;gap:9px;align-items:center}.menu-btn{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);color:var(--text);font:700 13px Manrope;transition:.22s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);border-color:rgba(85,214,255,.55);background:rgba(85,214,255,.08)}
+.btn.primary{border:0;background:linear-gradient(115deg,#28bce8,#657dff);box-shadow:0 10px 32px rgba(48,153,235,.2);color:#06101c}
+.btn.small{padding:9px 12px;font-size:12px}
+.hero{min-height:790px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:60px;padding-top:125px;padding-bottom:90px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(97,230,178,.25);background:rgba(97,230,178,.07);color:var(--green);border-radius:999px;padding:7px 12px;font:12px "DM Mono";letter-spacing:.04em}
+.pulse{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 0 5px rgba(97,230,178,.1)}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.07;letter-spacing:-.055em;margin:24px 0 18px;font-weight:800}
+.gradient{background:linear-gradient(100deg,#f4f8ff 5%,#65d8ff 50%,#a99aff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--muted);max-width:670px;margin:0 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.quickfacts{display:flex;gap:22px;flex-wrap:wrap;margin-top:38px}.fact{border-left:2px solid rgba(85,214,255,.55);padding-left:12px}.fact strong{display:block;font-size:13px}.fact span{font:11px "DM Mono";color:var(--muted)}
+.orbit-wrap{position:relative;display:grid;place-items:center;min-height:430px}
+.orbit{width:min(390px,80vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(85,214,255,.24);position:relative;display:grid;place-items:center;box-shadow:inset 0 0 70px rgba(70,147,255,.08),0 0 80px rgba(63,146,255,.08);animation:float 7s ease-in-out infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(167,139,250,.3);border-radius:50%;inset:12%;transform:rotateX(65deg) rotate(-28deg)}
+.orbit:after{inset:22%;transform:rotateX(65deg) rotate(36deg);border-color:rgba(85,214,255,.28)}
+.core{width:130px;height:130px;border-radius:35px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(85,214,255,.2),rgba(167,139,250,.18));border:1px solid rgba(130,200,255,.38);box-shadow:0 0 60px rgba(85,214,255,.16);font:700 36px "DM Mono";color:var(--cyan);transform:rotate(-8deg)}
+.orbit-label{position:absolute;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(9,23,40,.88);font:11px "DM Mono";color:var(--muted);backdrop-filter:blur(10px)}
+.l1{top:10%;left:0}.l2{right:-2%;top:28%}.l3{bottom:12%;left:3%}.l4{bottom:17%;right:0}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
+section{padding:95px 0}.section-head{margin-bottom:34px}.kicker{font:12px "DM Mono";color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}.section-head h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;margin:9px 0 8px}.section-head p{color:var(--muted);max-width:650px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,rgba(16,36,59,.88),rgba(10,25,43,.86));border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);border-color:rgba(85,214,255,.42);box-shadow:0 18px 45px rgba(0,0,0,.16)}
+.card-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(85,214,255,.1);color:var(--cyan);font-size:21px;margin-bottom:18px}
+.card h3{margin:0 0 9px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px}.tagrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.tag{font:10px "DM Mono";color:#b8cbe0;background:rgba(255,255,255,.055);padding:6px 8px;border-radius:7px}
+.status{display:inline-flex;margin-bottom:12px;color:var(--green);font:10px "DM Mono";letter-spacing:.08em;text-transform:uppercase}.status.plan{color:#f4c875}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.about-panel{padding:30px;background:rgba(12,27,46,.75);border:1px solid var(--line);border-radius:var(--radius)}.about-panel p{color:var(--muted);font-size:14px}.highlight{color:var(--text);font-weight:700}
+.timeline{display:grid;gap:14px}.timeline-item{display:grid;grid-template-columns:115px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}.timeline-item:last-child{border:0}.timeline-date{font:11px "DM Mono";color:var(--cyan);padding-top:4px}.timeline-item h3{font-size:15px;margin:0 0 4px}.timeline-item p{margin:0;color:var(--muted);font-size:13px}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.skill{padding:19px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(12,27,46,.65)}.skill-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}.skill small{font:10px "DM Mono";color:var(--muted)}.track{height:6px;border-radius:10px;background:rgba(255,255,255,.08);margin-top:13px;overflow:hidden}.track i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:10px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.demo-panel{padding:25px;border:1px solid rgba(167,139,250,.27);border-radius:var(--radius);background:linear-gradient(145deg,rgba(22,27,58,.86),rgba(11,25,44,.9))}
+.range{margin:19px 0}.range label{display:flex;justify-content:space-between;font:12px "DM Mono";color:var(--muted);margin-bottom:9px}.range input{width:100%;accent-color:var(--cyan)}
+.result{height:100%;display:flex;flex-direction:column;justify-content:center;background:rgba(4,12,23,.6);border:1px solid var(--line);border-radius:16px;padding:25px}.result .big{font:700 48px "DM Mono";color:var(--green);letter-spacing:-.06em}.result p{color:var(--muted);font-size:13px}.note{font-size:11px;color:var(--muted);margin-top:16px}
+.contact{padding:36px;border:1px solid rgba(85,214,255,.25);border-radius:26px;background:radial-gradient(circle at 90% 10%,rgba(101,140,255,.17),transparent 35%),rgba(12,27,46,.8);display:flex;align-items:center;justify-content:space-between;gap:25px}.contact h2{font-size:32px;margin:5px 0}.contact p{color:var(--muted);margin:0;font-size:14px}.contact-actions{display:flex;gap:10px;flex-wrap:wrap}
+footer{padding:30px 0 45px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:18px 22px;background:#09182a;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu-btn{display:inline-flex}.hero{grid-template-columns:1fr;gap:25px;min-height:auto;padding-top:145px}.orbit-wrap{min-height:350px}.orbit{width:310px}.grid{grid-template-columns:repeat(2,1fr)}.contact{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.wrap{width:min(100% - 30px,var(--max))}.nav-inner{height:68px}.navlinks{top:68px}.nav-actions .btn:not(.menu-btn){display:none}.hero{padding-top:125px}.lead{font-size:15px}.grid,.about-grid,.skills,.demo{grid-template-columns:1fr}.timeline-item{grid-template-columns:85px 1fr;gap:10px}.orbit{width:270px}.orbit-wrap{min-height:310px}.core{width:105px;height:105px;font-size:29px}.orbit-label{font-size:9px}.contact{padding:25px}.contact h2{font-size:27px}section{padding:72px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Certificates — integrated with the portfolio theme */
+.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.cert-card{background:linear-gradient(145deg,rgba(16,36,59,.92),rgba(10,25,43,.9));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.cert-card:hover{transform:translateY(-5px);border-color:rgba(85,214,255,.48);box-shadow:0 18px 45px rgba(0,0,0,.2)}
+.cert-thumb{height:190px;background:#0a1728;cursor:pointer;overflow:hidden;position:relative}
+.cert-thumb img{width:100%;height:100%;object-fit:contain;background:#f7f8fa;transition:transform .3s}
+.cert-card:hover .cert-thumb img{transform:scale(1.035)}
+.cert-body{padding:20px}
+.cert-issuer{font:10px "DM Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.cert-title{font-size:15px;line-height:1.4;font-weight:800;margin-bottom:7px}
+.cert-date{font-size:11px;color:var(--muted);margin-bottom:15px}
+.cert-actions{display:flex;gap:8px}
+.cert-actions .btn{flex:1;padding:9px 10px;font-size:11px}
+.cert-modal{position:fixed;inset:0;z-index:100;background:rgba(2,8,18,.92);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+.cert-modal.open{display:flex}
+.cert-modal-box{width:min(100%,1000px);max-height:92vh;overflow:auto;background:#0c1b2e;border:1px solid rgba(85,214,255,.4);border-radius:18px;box-shadow:0 20px 80px rgba(0,0,0,.45)}
+.cert-modal-head,.cert-modal-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+.cert-modal-head{border-bottom:1px solid var(--line)}
+.cert-modal-head h3{margin:0;font-size:15px}
+.cert-modal-close{border:0;background:transparent;color:var(--muted);font-size:27px;cursor:pointer}
+.cert-modal-image{padding:14px;background:#050b14;text-align:center}
+.cert-modal-image img{max-width:100%;max-height:68vh;object-fit:contain;border-radius:8px}
+.cert-modal-foot{border-top:1px solid var(--line);color:var(--muted);font-size:12px;flex-wrap:wrap}
+@media(max-width:850px){.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cert-grid{grid-template-columns:1fr}.cert-thumb{height:210px}}
+
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="nav"><div class="wrap nav-inner">
+<a class="brand" href="#home">ABHINAV<span>_SR / PORTFOLIO</span></a>
+<nav class="navlinks" id="navlinks" aria-label="Main navigation">
+<a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#demo">Demo</a><a href="#contact">Contact</a>
+</nav>
+<div class="nav-actions"><a class="btn small" href="https://www.linkedin.com/in/abhinav-s-r-75a80542b" target="_blank" rel="noopener">LinkedIn ↗</a><button class="btn small menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button></div>
+</div></header>
+
+<main>
+<section class="hero wrap" id="home">
+<div class="hero-copy">
+<div class="eyebrow"><span class="pulse"></span> STUDENT DEVELOPER · OPEN TO LEARNING</div>
+<h1>Building my path in <span class="gradient">AI & intelligent systems.</span></h1>
+<p class="lead">Hi, I'm <strong>Abhinav S.R.</strong> I'm pursuing B.E. Computer Science and Engineering (AI & ML), exploring programming, artificial intelligence, machine learning and the systems that power them.</p>
+<div class="hero-actions"><a class="btn primary" href="#projects">Explore my work <span>↘</span></a><a class="btn" href="#contact">Connect with me ↗</a></div>
+<div class="quickfacts"><div class="fact"><strong>B.E. CSE (AI & ML)</strong><span>UNDERGRADUATE</span></div><div class="fact"><strong>KPRIET</strong><span>COIMBATORE, INDIA</span></div><div class="fact"><strong>Curious learner</strong><span>BUILD · LEARN · IMPROVE</span></div></div>
+</div>
+<div class="orbit-wrap" aria-label="Decorative AI technology illustration">
+<div class="orbit"><div class="core">AI<span style="font-size:14px">/ML</span></div><span class="orbit-label l1">PYTHON</span><span class="orbit-label l2">MACHINE LEARNING</span><span class="orbit-label l3">TINYML</span><span class="orbit-label l4">QUANTUM</span></div>
+</div>
+</section>
+
+<section id="about"><div class="wrap">
+<div class="section-head reveal"><div class="kicker">01 / ABOUT ME</div><h2>Learning today. Building for tomorrow.</h2><p>A student portfolio focused on steady skill development, practical experiments and documenting progress.</p></div>
+<div class="about-grid reveal">
+<div class="about-panel"><div class="card-icon">⌘</div><h3>Who I am</h3><p>I'm a first-year engineering student at <span class="highlight">KPR Institute of Engineering and Technology</span>, studying Computer Science and Engineering with a specialization in Artificial Intelligence and Machine Learning.</p><p>I'm strengthening my foundations in programming and mathematics while exploring how AI can solve real-world problems.</p></div>
+<div class="about-panel"><div class="card-icon">◎</div><h3>What I'm exploring</h3><p>My current interests include <span class="highlight">AI/ML, TinyML, embedded systems, quantum computing fundamentals</span> and software development.</p><p>I believe in learning concepts clearly, building small projects, testing ideas and improving them through feedback.</p></div>
+</div>
+</div></section>
+
+<section id="education"><div class="wrap">
+<div class="section-head reveal"><div class="kicker">02 / EDUCATION & JOURNEY</div><h2>My learning journey</h2><p>The foundation behind my interest in computer science and intelligent technology.</p></div>
+<div class="about-panel reveal"><div class="timeline">
+<div class="timeline-item"><div class="timeline-date">2026 — PRESENT</div><div><h3>B.E. Computer Science and Engineering (AI & ML)</h3><p>KPR Institute of Engineering and Technology · Coimbatore, Tamil Nadu</p></div></div>
+<div class="timeline-item"><div class="timeline-date">SCHOOL</div><div><h3>Higher Secondary Education</h3><p>KVM HSS, Coimbatore</p></div></div>
+<div class="timeline-item"><div class="timeline-date">CURRENT FOCUS</div><div><h3>Building strong fundamentals</h3><p>C/C++, Python, mathematics, problem solving, web development and introductory AI/ML concepts.</p></div></div>
+</div></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<div class="section-head reveal"><div class="kicker">03 / SKILLS</div><h2>Tools I'm learning and using</h2><p>These are learning areas, not proficiency rankings. I'll update this section as I gain hands-on experience.</p></div>
+<div class="skills reveal">
+<div class="skill"><div class="skill-top"><span>C Programming</span><small>FOUNDATIONS</small></div><div class="track"><i style="--w:62%"></i></div></div>
+<div class="skill"><div class="skill-top"><span>C++</span><small>LEARNING</small></div><div class="track"><i style="--w:35%"></i></div></div>
+<div class="skill"><div class="skill-top"><span>Python</span><small>LEARNING</small></div><div class="track"><i style="--w:38%"></i></div></div>
+<div class="skill"><div class="skill-top"><span>HTML & CSS</span><small>FOUNDATIONS</small></div><div class="track"><i style="--w:58%"></i></div></div>
+<div class="skill"><div class="skill-top"><span>MATLAB</span><small>INTRODUCTORY</small></div><div class="track"><i style="--w:25%"></i></div></div>
+<div class="skill"><div class="skill-top"><span>AI & Machine Learning</span><small>EXPLORING</small></div><div class="track"><i style="--w:20%"></i></div></div>
+</div>
+<div class="tagrow" style="margin-top:18px"><span class="tag">VS CODE</span><span class="tag">GITHUB</span><span class="tag">GOOGLE SKILLS</span><span class="tag">PROBLEM SOLVING</span><span class="tag">JAPANESE — BEGINNER</span></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<div class="section-head reveal"><div class="kicker">04 / PROJECTS & EXPERIMENTS</div><h2>Selected work in progress</h2><p>Concepts and prototypes that help me connect classroom learning with practical technology.</p></div>
+<div class="grid reveal">
+<article class="card"><span class="status">● PERSONAL PROJECT</span><div class="card-icon">✧</div><h3>Interactive AI/ML Portfolio</h3><p>A responsive personal website built with HTML, CSS and JavaScript to present my learning journey, interests and experiments.</p><div class="tagrow"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JAVASCRIPT</span><span class="tag">RESPONSIVE UI</span></div></article>
+<article class="card"><span class="status plan">◷ LEARNING CONCEPT</span><div class="card-icon">⌁</div><h3>TinyML Battery Health Demo</h3><p>An educational browser-based simulator showing how temperature, cycle count and resistance can influence an illustrative battery-health estimate. Not a validated battery model.</p><div class="tagrow"><span class="tag">TINYML CONCEPTS</span><span class="tag">JAVASCRIPT</span><span class="tag">EV SYSTEMS</span></div></article>
+<article class="card"><span class="status plan">◷ EXPLORATION</span><div class="card-icon">◉</div><h3>Quantum Computing Visualizer</h3><p>A learning idea to explore single-qubit states, superposition and Bloch sphere concepts through interactive visual explanations.</p><div class="tagrow"><span class="tag">QUANTUM BASICS</span><span class="tag">LINEAR ALGEBRA</span><span class="tag">THREE.JS</span></div></article>
+</div>
+</div></section>
+
+
+<section id="certificates"><div class="wrap">
+  <div class="section-head reveal"><div class="kicker">05 / CERTIFICATIONS & ACHIEVEMENTS</div><h2>Learning. Practising. Earning.</h2><p>Certificates and recognitions from courses, technical events, workshops and hands-on learning.</p></div>
+  <div class="cert-grid" id="certGrid"></div>
+</div></section>
+<div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+  <div class="cert-modal-box">
+    <div class="cert-modal-head"><h3 id="certModalTitle">Certificate preview</h3><button class="cert-modal-close" id="certModalClose" aria-label="Close preview">&times;</button></div>
+    <div class="cert-modal-image"><img id="certModalImage" src="" alt="Certificate preview"></div>
+    <div class="cert-modal-foot"><span id="certModalMeta"></span><a class="btn primary" id="certModalDownload" href="#" download>↓ Download image</a></div>
+  </div>
+</div>
+
+<section id="demo"><div class="wrap">
+<div class="section-head reveal"><div class="kicker">06 / INTERACTIVE LAB</div><h2>Battery health concept simulator</h2><p>Change the sample inputs and see how a simple illustrative formula responds in real time.</p></div>
+<div class="demo reveal">
+<div class="demo-panel">
+<div class="range"><label for="temp">Cell temperature <output id="tempVal">32 °C</output></label><input id="temp" type="range" min="15" max="75" value="32"></div>
+<div class="range"><label for="cycles">Charge / discharge cycles <output id="cyclesVal">240</output></label><input id="cycles" type="range" min="10" max="1500" value="240"></div>
+<div class="range"><label for="res">Internal resistance <output id="resVal">18 mΩ</output></label><input id="res" type="range" min="10" max="90" value="18"></div>
+<p class="note">Educational demonstration only. The output is generated by a fixed heuristic, not a trained TinyML model or a real battery diagnostic.</p>
+</div>
+<div class="result"><span class="kicker">ILLUSTRATIVE ESTIMATE</span><div class="big" id="soh">96.4%</div><strong id="healthStatus">Normal sample range</strong><p id="healthDesc">This estimate is based only on the three sliders shown.</p><div class="tagrow"><span class="tag">LIVE UPDATE</span><span class="tag">HEURISTIC MODEL</span></div></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="contact reveal">
+<div><div class="kicker">07 / CONTACT</div><h2>Let's connect and learn.</h2><p>I'm always interested in learning from people, exploring ideas and sharing progress.</p></div>
+<div class="contact-actions"><a class="btn primary" href="https://www.linkedin.com/in/abhinav-s-r-75a80542b" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/26am002" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="mailto:abhinavsr2k@gmail.com">Personal email ↗</a><a class="btn" href="mailto:26am002@kpriet.ac.in">College email ↗</a><button class="btn" id="copyEmail" type="button">Copy personal email</button></div>
+</div><p class="note" id="contactNote">Personal: abhinavsr2k@gmail.com · College: 26am002@kpriet.ac.in</p></div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> Abhinav S.R. Built with curiosity.</span><span>AI & ML · Software · Continuous Learning</span><a href="#home">Back to top ↑</a></div></footer>
+<script>
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let dots=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);dots=Array.from({length:Math.min(100,Math.floor(innerWidth/12))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+.3,s:Math.random()*.18+.04}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);ctx.fillStyle='#a9dfff';dots.forEach(d=>{ctx.globalAlpha=.25+Math.random()*.35;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fill();d.y-=d.s;if(d.y<0)d.y=innerHeight});ctx.globalAlpha=1;requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+const menu=document.getElementById('menuBtn'),nav=document.getElementById('navlinks');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('year').textContent=new Date().getFullYear();
+const temp=document.getElementById('temp'),cycles=document.getElementById('cycles'),res=document.getElementById('res');
+function update(){const t=+temp.value,c=+cycles.value,r=+res.value;document.getElementById('tempVal').textContent=t+' °C';document.getElementById('cyclesVal').textContent=c+' cycles';document.getElementById('resVal').textContent=r+' mΩ';const pT=t>42?(t-42)*.28:0,pC=c/1500*14.5,pR=(r-10)/80*9;const health=Math.max(52,100-pT-pC-pR);const out=document.getElementById('soh');out.textContent=health.toFixed(1)+'%';const status=document.getElementById('healthStatus');if(t>55||health<75){status.textContent='Higher estimated degradation';out.style.color='#ff8d8d'}else if(t>42||health<86){status.textContent='Moderate estimated degradation';out.style.color='#f4c875'}else{status.textContent='Normal sample range';out.style.color='var(--green)'}document.getElementById('healthDesc').textContent='Illustrative score from temperature, cycle count and resistance inputs.'}
+[temp,cycles,res].forEach(el=>el.addEventListener('input',update));update();
+document.getElementById('copyEmail').addEventListener('click',async()=>{const note=document.getElementById('contactNote');try{await navigator.clipboard.writeText('abhinavsr2k@gmail.com');note.textContent='Personal email copied: abhinavsr2k@gmail.com';}catch(e){note.textContent='Personal email: abhinavsr2k@gmail.com';}});
+
+const certificateData = [{"title": "Curve Fitting Onramp", "issuer": "MathWorks Training Services", "date": "2 September 2026", "image": "certificates/certificate-01.jpg", "downloadUrl": "certificates/certificate-01.jpg", "fileName": "certificate-01.jpg"}, {"title": "Introduction to Generative AI", "issuer": "Google Cloud / Simplilearn SkillUp", "date": "18 October 2026", "image": "certificates/certificate-02.jpg", "downloadUrl": "certificates/certificate-02.jpg", "fileName": "certificate-02.jpg"}, {"title": "Tech Nexus — Winner", "issuer": "SriSHTi 2K26 · PSG College of Technology", "date": "October 2026", "image": "certificates/certificate-03.jpg", "downloadUrl": "certificates/certificate-03.jpg", "fileName": "certificate-03.jpg"}, {"title": "Gemini Certified Student", "issuer": "Google for Education", "date": "11 November 2026", "image": "certificates/certificate-04.jpg", "downloadUrl": "certificates/certificate-04.jpg", "fileName": "certificate-04.jpg"}, {"title": "AWS Cloud Practitioner Essentials", "issuer": "AWS Training & Certification", "date": "15 November 2026", "image": "certificates/certificate-05.jpg", "downloadUrl": "certificates/certificate-05.jpg", "fileName": "certificate-05.jpg"}, {"title": "AI Fundamentals: Foundations for Understanding AI", "issuer": "IBM SkillsBuild", "date": "16 November 2026", "image": "certificates/certificate-06.jpg", "downloadUrl": "certificates/certificate-06.jpg", "fileName": "certificate-06.jpg"}, {"title": "Artificial Intelligence Workshop", "issuer": "Anapty CodeEmy Technologies", "date": "18 November 2026", "image": "certificates/certificate-07.jpg", "downloadUrl": "certificates/certificate-07.jpg", "fileName": "certificate-07.jpg"}, {"title": "Master ChatGPT", "issuer": "UniAthena", "date": "September 2026", "image": "certificates/certificate-08.jpg", "downloadUrl": "certificates/certificate-08.jpg", "fileName": "certificate-08.jpg"}, {"title": "NodeJS Complete", "issuer": "Cursa", "date": "7 September 2026", "image": "certificates/certificate-09.jpg", "downloadUrl": "certificates/certificate-09.jpg", "fileName": "certificate-09.jpg"}, {"title": "Linear Algebra Essentials", "issuer": "Cursa", "date": "6 September 2026", "image": "certificates/certificate-10.jpg", "downloadUrl": "certificates/certificate-10.jpg", "fileName": "certificate-10.jpg"}, {"title": "SriSHTi 2K26 — Participation", "issuer": "PSG College of Technology · IEEE Student Branch", "date": "10–11 October 2026", "image": "certificates/certificate-11.jpg", "downloadUrl": "certificates/certificate-11.jpg", "fileName": "certificate-11.jpg"}, {"title": "MongoDB Basics for Students", "issuer": "MongoDB", "date": "10 November 2026", "image": "certificates/certificate-12.jpg", "downloadUrl": "certificates/certificate-12.jpg", "fileName": "certificate-12.jpg"}, {"title": "Introduction to Generative AI and Agents", "issuer": "Microsoft", "date": "27 November 2026", "image": "certificates/certificate-13.jpg", "downloadUrl": "certificates/certificate-13.jpg", "fileName": "certificate-13.jpg"}, {"title": "Code Sprint — Freshers Edition 2026", "issuer": "HackerRank Campus Crew · KPRIET", "date": "24 November 2026", "image": "certificates/certificate-14.jpg", "downloadUrl": "certificates/certificate-14.jpg", "fileName": "certificate-14.jpg"}, {"title": "Technical Talk-A Paper Presentation", "issuer": "KPR Institute of Engineering and Technology", "date": "13 November 2026", "image": "certificates/certificate-15.jpg", "downloadUrl": "certificates/certificate-15.jpg", "fileName": "certificate-15.jpg"}];
+const certGrid = document.getElementById('certGrid');
+const certModal = document.getElementById('certModal');
+const certModalTitle = document.getElementById('certModalTitle');
+const certModalImage = document.getElementById('certModalImage');
+const certModalMeta = document.getElementById('certModalMeta');
+const certModalDownload = document.getElementById('certModalDownload');
+
+certificateData.forEach((cert, index) => {
+  const card = document.createElement('article');
+  card.className = 'cert-card reveal';
+  card.innerHTML = `
+    <div class="cert-thumb" role="button" tabindex="0" aria-label="Preview ${cert.title}">
+      <img src="${cert.image}" alt="${cert.title}" loading="lazy">
+    </div>
+    <div class="cert-body">
+      <div class="cert-issuer">${cert.issuer}</div>
+      <div class="cert-title">${cert.title}</div>
+      <div class="cert-date">${cert.date}</div>
+      <div class="cert-actions">
+        <button class="btn" type="button" data-view="${index}">View</button>
+        <a class="btn primary" href="${cert.downloadUrl}" download="${cert.fileName}">Download</a>
+      </div>
+    </div>`;
+  card.querySelector('.cert-thumb').addEventListener('click', () => openCertificate(index));
+  card.querySelector('.cert-thumb').addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCertificate(index); }
+  });
+  card.querySelector('[data-view]').addEventListener('click', () => openCertificate(index));
+  certGrid.appendChild(card);
+});
+document.querySelectorAll('#certificates .reveal').forEach(el => observer.observe(el));
+
+function openCertificate(index) {
+  const cert = certificateData[index];
+  certModalTitle.textContent = cert.title;
+  certModalImage.src = cert.image;
+  certModalImage.alt = cert.title;
+  certModalMeta.textContent = `${cert.issuer} · ${cert.date}`;
+  certModalDownload.href = cert.downloadUrl;
+  certModalDownload.download = cert.fileName;
+  certModal.classList.add('open');
+}
+function closeCertificate() { certModal.classList.remove('open'); }
+document.getElementById('certModalClose').addEventListener('click', closeCertificate);
+certModal.addEventListener('click', e => { if (e.target === certModal) closeCertificate(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCertificate(); });
+
+</script>
+</body></html>
