@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<script>
+if (location.protocol === "http:" && !["localhost","127.0.0.1","[::1]"].includes(location.hostname)) {
+  const secure = new URL(location.href);
+  secure.protocol = "https:";
+  location.replace(secure.href);
+}
+</script>
+<meta name="description" content="Look up additives, E and INS numbers, health evidence and country-specific food rules. Scan a label privately on your device.">
+<title>IngrediCheck · Food ingredients &amp; label scanner</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/citrus.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script defer src="sources.js"></script>
+<script defer src="registers.js"></script>
+<script defer src="seed.js"></script>
+<script defer src="foods.js"></script>
+<script defer src="evidence.js"></script>
+<script defer src="ingredients.js"></script>
+<script defer src="app.js"></script>
+<script defer src="scan.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3M2 12h20"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 5h16m-16 5h10m-10 5h8m-8 5h7m3 0 1-3 5-5a1.6 1.6 0 0 1 2 2l-5 5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M5 6.5h2.2L9 4h6l1.8 2.5H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 16V3m-5 5 5-5 5 5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 9a8.5 8.5 0 1 0 .4 5M20 4v5h-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+</svg>
+<a class="skip" href="#scanner">Skip to scanner</a>
+<header id="top">
+  <div class="nav wrap">
+    <a href="#top" class="brand"><img width="40" height="40" src="assets/mark.svg" alt=""><span>Ingredi<span>Check</span></span></a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#scanner" class="current">Scanner</a>
+      <button type="button" data-library>Ingredient guide</button>
+      <a href="#how">How it works</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="btn filter" data-allergens><svg class="ico"><use href="#i-filter"/></svg>My allergens<span class="count" hidden></span></button>
+      <button type="button" class="icon-btn menu" id="menu" aria-label="Show navigation" aria-expanded="false" aria-controls="navigation"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" id="scanner" aria-labelledby="title">
+    <div class="stage">
+      <h1 id="title">Know what’s in<br><span>your food.</span></h1>
+      <p class="intro">Look up an ingredient or scan a food label to check<br class="wide"> health effects, allergens and local food rules.</p>
+      <div class="tool">
+        <div class="tabs" role="tablist" aria-label="Input method">
+          <button id="tab-search" role="tab" aria-selected="true" aria-controls="pane-search"><svg class="ico"><use href="#i-search"/></svg>Search</button>
+          <button id="tab-photo" role="tab" tabindex="-1" aria-selected="false" aria-controls="pane-photo"><svg class="ico"><use href="#i-scan"/></svg>Scan label</button>
+          <button id="tab-text" role="tab" tabindex="-1" aria-selected="false" aria-controls="pane-text"><svg class="ico"><use href="#i-type"/></svg>Enter text</button>
+        </div>
+        <div id="pane-photo" hidden role="tabpanel" aria-labelledby="tab-photo" class="pane">
+          <div id="drop">
+            <svg class="scan-art" viewBox="0 0 98 82" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c3f5d8"/><stop offset="1" stop-color="#e1faf1"/></linearGradient>
+                <linearGradient id="ray"><stop stop-color="#69e2a3" stop-opacity="0"/><stop offset=".25" stop-color="#0eb66f"/><stop offset=".78" stop-color="#0eb66f"/><stop offset="1" stop-color="#69e2a3" stop-opacity="0"/></linearGradient>
+              </defs>
+              <circle cx="49" cy="41" r="39" fill="url(#glow)"/>
+              <rect x="31" y="16.5" width="36" height="51" rx="5" fill="#086545" opacity=".10"/>
+              <rect x="31" y="14" width="36" height="51" rx="5" fill="white" stroke="#85c9aa" stroke-width="1.4"/>
+              <path d="M38 23h14M38 29h22M38 34h17M38 39h19" stroke="#4e9d80" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M38 47v10m3-10v10m4-10v10m6-10v10m4-10v10m5-10v10" stroke="#135644" stroke-width="1.8"/><path d="M48 47v10m9-10v10" stroke="#135644"/>
+              <path d="M21 29v-7q0-5 5-5h6m34 0h6q5 0 5 5v7m0 23v7q0 5-5 5h-6m-34 0h-6q-5 0-5-5v-7" stroke="#02945e" stroke-width="3" stroke-linecap="round"/>
+              <rect x="4" y="39.5" width="90" height="5" fill="url(#ray)" opacity=".25"/><rect x="4" y="41" width="90" height="2" fill="url(#ray)"/>
+            </svg>
+            <h2 class="drop-title">Scan an ingredient label</h2>
+            <p class="drop-info">Take a photo or drag and drop an image here</p>
+            <div class="actions">
+              <button class="btn primary" id="open-camera"><svg class="ico"><use href="#i-cam"/></svg>Open camera</button>
+              <button class="btn" data-upload><svg class="ico"><use href="#i-upload"/></svg>Upload photo</button>
+            </div>
+          </div>
+          <input type="file" id="file" accept="image/*" hidden>
+          <input type="file" id="native" accept="image/*" capture="environment" hidden>
+        </div>
+        <form id="pane-text" role="tabpanel" aria-labelledby="tab-text" class="pane" hidden>
+          <div class="line"><label for="label">Ingredients</label><button class="link" id="clear" type="button">Clear</button></div>
+          <textarea rows="4" id="label" maxlength="12000" placeholder="Paste your list here, e.g. wheat flour, sugar, milk powder, INS 211…" required></textarea>
+          <div class="line"><button class="link" id="example" type="button">Use an example</button><button class="btn primary" type="submit">Check ingredients</button></div>
+        </form>
+        <form id="pane-search" role="tabpanel" aria-labelledby="tab-search" class="pane">
+          <label for="query">Ingredient name, E-number or INS code</label>
+          <div class="line search"><input type="search" required maxlength="160" id="query" placeholder="Try tartrazine, E102 or INS 102" autocomplete="off" spellcheck="false" aria-controls="suggestions"><button class="btn primary" type="submit">Search</button></div>
+          <div class="choices" id="suggestions" aria-live="polite"></div>
+          
+        </form>
+        <div class="market-bar"><label>Food rules <select data-market aria-label="Food rules for"></select></label><button class="link" type="button" data-library id="explore">Browse guide</button></div>
+        <p id="feedback" role="alert" hidden></p>
+      </div>
+      <p class="privacy"><svg class="ico"><use href="#i-lock"/></svg> Your label is read on this device</p>
+    </div>
+  </section>
+  <section class="report wrap" id="results" hidden>
+    <div class="line report-head"><div><h2 id="summary" tabindex="-1">Label review</h2><p id="stats"></p></div><button class="btn" id="again">New scan</button></div>
+    <div class="report-tools"><label>Food rules <select data-market aria-label="Compare food rules for"></select></label><a href="#levels">How warnings work</a></div><div class="review" id="review">
+      <img id="thumbnail" alt="Photographed label" hidden>
+      <div class="review-edit">
+        <label id="review-title" for="original">Label text</label>
+        <textarea rows="3" id="original" maxlength="12000"></textarea>
+        <div class="line"><span class="sub" id="verify"></span><button class="btn primary small" id="recheck">Recheck</button></div>
+      </div>
+    </div>
+    <div id="alerts" aria-live="polite"></div>
+    <div id="overview"></div><div id="unmatched" hidden></div><div id="matches"></div>
+    <p class="sub caution">For education only. Check the full package, including “may contain” statements. A match only identifies words. Missing matches cannot rule out allergens or establish food safety.</p>
+  </section>
+  <section id="how">
+    <div class="wrap explain">
+      <div><h2>How it works</h2><p>Get a closer look at a label in three steps.</p><button type="button" class="link" id="demo">Try a sample label</button></div>
+      <ol>
+        <li><h3>Capture the ingredient list</h3><p>Fill the frame with the English text on the package. Use even light and hold the label flat, or paste the list directly.</p></li>
+        <li><h3>Check the words</h3><p>Compare the scan with the label. Correct any misread names or numbers and select Recheck.</p></li>
+        <li><h3>Read the matches</h3><p>See why ingredients are used, follow source links and highlight the allergen terms you selected. Unrecognised items appear separately.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="faq wrap" id="faq">
+    <h2>Common questions</h2>
+    <details><summary>How do I enable the camera?</summary><p>Open this HTTPS site directly in your phone’s browser and choose Open camera. Allow access when prompted. If access is blocked, change camera permission for this site in your browser settings, or use Upload photo.</p></details>
+    <details><summary>What happens to my photos?</summary><p>Text recognition and guide searches run on your device. No photos or labels are uploaded. For an unknown term, you can choose to send just that term to PubChem for chemical identification. New scan clears the result. Allergen choices last for this page. Only your market preference is remembered.</p></details>
+    <details><summary>Can I use this for a food allergy?</summary><p>This is a word finder. It can miss alternative names, cross-contact and text on other parts of the package. It may also match phrases like “milk-free”. Always verify the full label and check with the manufacturer if anything is unclear.</p></details>
+    <details id="levels"><summary>What do the warning levels mean?</summary><div id="legend"></div><p>These labels summarise the cited evidence and food rules. They are editorial guidance, not official risk ratings. Your exposure depends on the amount eaten and your health. An acceptable daily intake (ADI) is a lifetime daily reference, not a target or a serving limit.</p></details><details><summary>How much of the food supply does this cover?</summary><p id="scope"></p><p>The UK entries distinguish England and Wales from Northern Ireland. India uses FSSAI food categories. Each country view may be incomplete. A missing entry leaves the rule unverified. Rules can change, and a list of ingredients cannot establish whether a food meets a legal limit.</p></details><details><summary>Where do the records come from?</summary><p>Reviewed 18 December 2026. This edition combines selected regulatory lists and scientific assessments. The flavour register is based on EU Annex I of 16 February 2026 and the EU additive list on Annex II of 18 August 2026. The Japanese designation list is dated March 2024. Open an entry to see the relevant references and check for newer decisions.</p><div id="authorities" class="refs"></div><p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. UK additive names and numbers adapted from the Food Standards Agency. EU regulatory data adapted from EUR-Lex. These organisations do not endorse this guide.</p></details>
+    <details><summary>Can I scan offline?</summary><p>In browsers that support offline caching, the scanner can work offline once the page and English recognition files have downloaded. Keep the page open during the first scan. Clearing site data removes cached files.</p></details>
+  </section>
+</main>
+<footer><div class="wrap line"><a href="#top" class="brand"><img width="30" height="30" src="assets/mark.svg" alt=""><span>Ingredi<span>Check</span></span></a><p>For label reading and education. Always check the package.</p><button class="link" id="install" hidden>Install app</button></div></footer>
+<dialog id="prefs" aria-labelledby="pref-title">
+  <div class="dialog-head"><h2 id="pref-title">My allergens</h2><button class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <p>Select terms to highlight in this session. A scan can miss ingredients and cross-contact.</p>
+  <div class="choices" id="pref-list"></div>
+  <div class="line"><button class="link" id="reset-prefs">Clear all</button><button class="btn primary" id="save-prefs">Apply</button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="dialog-head"><h2 id="guide-title">Ingredient guide</h2><button class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <input type="search" id="guide-input" placeholder="Search by name, code or use" aria-label="Filter ingredients" maxlength="120" autocomplete="off">
+  <div class="guide-filters"><select id="group" aria-label="Category"></select><select id="risk" aria-label="Warning level"></select><select data-market aria-label="Guide food rules for"></select></div><p id="guide-total" class="sub" role="status"></p><div id="guide-items"></div>
+</dialog>
+<dialog id="camera" aria-labelledby="camera-title">
+  <div class="dialog-head"><h2 id="camera-title">Scan label</h2><button class="icon-btn" data-close aria-label="Close scanner"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <p id="camera-message" role="status">Requesting camera access…</p>
+  <div class="frame" hidden id="live"><video id="video" autoplay muted playsinline></video><div class="target"></div></div>
+  <div id="still" hidden><canvas id="snapshot" aria-label="Label preview"></canvas></div>
+  <div id="crop-panel" hidden><p class="sub">Trim the edges around the ingredients. Keep every line in view.</p><div id="edges"><label>top<input id="crop-top" type="range" min="0" max="85" value="0"></label><label>bottom<input id="crop-bottom" type="range" min="0" max="85" value="0"></label><label>left<input id="crop-left" type="range" min="0" max="85" value="0"></label><label>right<input id="crop-right" type="range" min="0" max="85" value="0"></label></div></div><progress id="progress" max="1" hidden aria-label="Text recognition progress"></progress>
+  <div class="actions" id="camera-actions">
+    <button id="capture" class="btn primary" hidden><svg class="ico"><use href="#i-cam"/></svg>Capture label</button>
+    <button id="flip" class="btn" hidden>Switch camera</button>
+    <button id="read" class="btn primary" hidden>Read label</button>
+    <button class="btn" id="crop" hidden>Crop</button><button class="btn" id="crop-apply" hidden>Apply crop</button><button class="btn" id="crop-stop" hidden>Cancel crop</button><button class="link" id="undo" hidden>Undo crop</button><button id="rotate" class="btn" hidden><svg class="ico"><use href="#i-rotate"/></svg>Rotate</button>
+    <button id="retake" class="btn" hidden>Retake</button>
+    <button id="phone" class="btn primary" hidden>Take a photo</button>
+    <button class="btn" data-upload id="alternative" hidden>Upload photo</button>
+    <button class="btn" id="cancel-scan" hidden>Cancel</button>
+  </div>
+  <button class="link" id="manual">Enter ingredients manually</button>
+</dialog>
+<noscript>Enable JavaScript to use the scanner and ingredient guide.</noscript>
+</body></html>

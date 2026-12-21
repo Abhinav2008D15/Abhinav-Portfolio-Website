@@ -1,0 +1,20 @@
+/*
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000
+
+/sw.js
+  Cache-Control: no-cache
+
+/ocr/tesseract-core-lstm.wasm
+  Content-Type: application/wasm
+
+/ocr/eng.traineddata.gz
+  Content-Type: application/octet-stream
+
+/registers.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/evidence.js
+  Cache-Control: public, max-age=0, must-revalidate

@@ -1,0 +1,8 @@
+Text recognition runs on this device using Tesseract.js 7.0.0 and tesseract.js-core 7.0.0.
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+English recognition model from @tesseract.js-data/eng 1.0.0 (4.0.0_best_int).
+https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int/
+https://github.com/tesseract-ocr/tessdata_fast
+Distributed under the Apache License 2.0. See LICENSE-Tesseract.txt and LICENSE-Core.txt.
+The bundled worker and browser scripts include their own additional license notices.
